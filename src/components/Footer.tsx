@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { Mail, MapPin } from 'lucide-react';
 import { ZindexLogoMark } from './ZindexLogo';
 
@@ -20,7 +20,7 @@ export function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-7 pb-7">
           {/* Brand Summary */}
           <div className="lg:col-span-4 space-y-2.5">
-            <Link to="/" className="inline-flex items-center gap-2.5">
+            <Link href="/" className="inline-flex items-center gap-2.5">
               <ZindexLogoMark size={28} />
               <span className="font-mono text-sm font-semibold text-white">
                 Zindex Technologies
@@ -51,22 +51,22 @@ export function Footer() {
             </h3>
             <ul className="space-y-1.5 text-xs">
               <li>
-                <Link to="/" className="text-[#F5F5F5]/70 hover:text-white transition-colors">
+                <Link href="/" className="text-[#F5F5F5]/70 hover:text-white transition-colors">
                   Home
                 </Link>
               </li>
               <li>
-                <Link to="/services" className="text-[#F5F5F5]/70 hover:text-white transition-colors">
+                <Link href="/services" className="text-[#F5F5F5]/70 hover:text-white transition-colors">
                   Services
                 </Link>
               </li>
               <li>
-                <Link to="/products" className="text-[#F5F5F5]/70 hover:text-white transition-colors">
+                <Link href="/products" className="text-[#F5F5F5]/70 hover:text-white transition-colors">
                   Products
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="text-[#F5F5F5]/70 hover:text-white transition-colors">
+                <Link href="/contact" className="text-[#F5F5F5]/70 hover:text-white transition-colors">
                   Contact
                 </Link>
               </li>
@@ -80,22 +80,22 @@ export function Footer() {
             </h3>
             <ul className="space-y-1.5 text-xs">
               <li>
-                <Link to="/services#custom-software" className="text-[#F5F5F5]/70 hover:text-white transition-colors">
+                <Link href="/services#custom-software" className="text-[#F5F5F5]/70 hover:text-white transition-colors">
                   Custom Software Development
                 </Link>
               </li>
               <li>
-                <Link to="/services#web-applications" className="text-[#F5F5F5]/70 hover:text-white transition-colors">
+                <Link href="/services#web-applications" className="text-[#F5F5F5]/70 hover:text-white transition-colors">
                   Web Application Development
                 </Link>
               </li>
               <li>
-                <Link to="/services#enterprise-solutions" className="text-[#F5F5F5]/70 hover:text-white transition-colors">
+                <Link href="/services#enterprise-solutions" className="text-[#F5F5F5]/70 hover:text-white transition-colors">
                   Enterprise Solutions &amp; AI
                 </Link>
               </li>
               <li>
-                <Link to="/services#ui-ux-design" className="text-[#F5F5F5]/70 hover:text-white transition-colors">
+                <Link href="/services#ui-ux-design" className="text-[#F5F5F5]/70 hover:text-white transition-colors">
                   UI/UX &amp; Technology Consulting
                 </Link>
               </li>
@@ -109,12 +109,12 @@ export function Footer() {
             </h3>
             <ul className="space-y-1.5 text-xs">
               <li>
-                <Link to="/products" className="text-[#F5F5F5]/70 hover:text-white transition-colors">
+                <Link href="/products" className="text-[#F5F5F5]/70 hover:text-white transition-colors">
                   Zindex ERP Platform
                 </Link>
               </li>
               <li>
-                <Link to="/book-demo" className="text-[#F5F5F5]/70 hover:text-white transition-colors">
+                <Link href="/book-demo" className="text-[#F5F5F5]/70 hover:text-white transition-colors">
                   Schedule a Live Demo
                 </Link>
               </li>

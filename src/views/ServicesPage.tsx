@@ -1,12 +1,22 @@
+'use client';
+
+import { useEffect, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { Link, useLocation } from 'react-router-dom';
+import Link from 'next/link';
 import { SpotlightCanvas } from '../components/SpotlightCanvas';
 import { ElevatedButton } from '../components/ElevatedButton';
 import { ServicesAccordion, SERVICES_LIST } from '../components/ServicesAccordion';
 
 export function ServicesPage() {
-  const { hash } = useLocation();
-  const hashId = hash ? hash.slice(1) : null;
+  const [hashId, setHashId] = useState<string | null>(null);
+
+  useEffect(() => {
+    const readHash = () => setHashId(window.location.hash.slice(1) || null);
+    readHash();
+    window.addEventListener('hashchange', readHash);
+    return () => window.removeEventListener('hashchange', readHash);
+  }, []);
+
   const validHashId =
     hashId && SERVICES_LIST.some((service) => service.id === hashId) ? hashId : null;
 
@@ -56,7 +66,7 @@ export function ServicesPage() {
               Book a Demo
             </ElevatedButton>
             <Link
-              to="/contact"
+              href="/contact"
               className="px-5 py-3 rounded-xl border border-white/15 font-mono text-sm text-[#F5F5F5] hover:border-[#80FB7F]/60 transition-colors whitespace-nowrap shrink-0"
             >
               Contact Engineering

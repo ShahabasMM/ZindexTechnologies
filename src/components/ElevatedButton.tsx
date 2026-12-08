@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 
 type ElevatedVariant = 'yellow' | 'cream' | 'mint';
 type ElevatedSize = 'sm' | 'md' | 'lg';
@@ -62,7 +62,7 @@ export function ElevatedButton({
 
   if (to) {
     return (
-      <Link to={to} className={classes} aria-label={ariaLabel}>
+      <Link href={to} className={classes} aria-label={ariaLabel}>
         {content}
       </Link>
     );

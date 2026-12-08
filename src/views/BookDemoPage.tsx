@@ -1,5 +1,7 @@
+'use client';
+
 import { useState, type FormEvent } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { Calendar } from 'lucide-react';
 import { SpotlightCanvas } from '../components/SpotlightCanvas';
 import { ElevatedButton } from '../components/ElevatedButton';
@@ -9,10 +11,11 @@ import {
   type DemoFormInput,
   type ValidationErrors,
 } from '../utils/enquiryValidation';
+import { saveConfirmation } from '../utils/confirmation';
 
 export function BookDemoPage() {
-  const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const initialProduct = searchParams.get('product');
   const resolvedProduct = AVAILABLE_PRODUCTS.includes(
     initialProduct as (typeof AVAILABLE_PRODUCTS)[number]
@@ -70,14 +73,13 @@ export function BookDemoPage() {
         return;
       }
 
-      navigate(`/confirmation?type=demo&ref=${encodeURIComponent(data.referenceId)}`, {
-        state: {
-          type: 'demo',
-          referenceId: data.referenceId,
-          message: data.message,
-          booking: data.booking,
-        },
+      saveConfirmation({
+        type: 'demo',
+        referenceId: data.referenceId,
+        message: data.message,
+        booking: data.booking,
       });
+      router.push(`/confirmation?type=demo&ref=${encodeURIComponent(data.referenceId)}`);
     } catch {
       setServerError('Connection issue while scheduling your demo. Please try again.');
     } finally {

@@ -1,7 +1,9 @@
+'use client';
+
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight, Plus } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import type { ServiceVisualId } from './ServiceVisual';
 
 export interface ServiceItem {
@@ -198,7 +200,7 @@ export function ServicesAccordion({ initialExpandedId = null }: ServicesAccordio
                     </p>
 
                     <Link
-                      to={`/contact?subject=${encodeURIComponent(service.title)}`}
+                      href={`/contact?subject=${encodeURIComponent(service.title)}`}
                       className="inline-flex items-center gap-2 pt-1 font-mono text-xs text-[#FFE047] hover:underline"
                     >
                       <span>Discuss {service.title}</span>

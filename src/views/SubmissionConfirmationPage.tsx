@@ -1,5 +1,7 @@
-import type { ReactNode } from 'react';
-import { useLocation, useSearchParams } from 'react-router-dom';
+'use client';
+
+import { useEffect, useState, type ReactNode } from 'react';
+import { useSearchParams } from 'next/navigation';
 import {
   ArrowLeft,
   Check,
@@ -9,14 +11,7 @@ import {
 import { ElevatedButton } from '../components/ElevatedButton';
 import type { DemoFormInput } from '../utils/enquiryValidation';
 import { buildDemoIcsContent, buildGoogleCalendarUrl } from '../utils/icsCalendar';
-
-interface ConfirmationLocationState {
-  type?: 'contact' | 'demo';
-  referenceId?: string;
-  message?: string;
-  submittedName?: string;
-  booking?: DemoFormInput;
-}
+import { readConfirmation } from '../utils/confirmation';
 
 function formatPreferredDate(value?: string): string {
   if (!value) return 'To be confirmed';
@@ -30,15 +25,24 @@ function formatPreferredDate(value?: string): string {
 }
 
 export function SubmissionConfirmationPage() {
-  const location = useLocation();
-  const [searchParams] = useSearchParams();
-  const state = (location.state as ConfirmationLocationState | null) ?? {};
+  const searchParams = useSearchParams();
+  const [stored, setStored] = useState<ReturnType<typeof readConfirmation>>(null);
 
-  const submissionType =
-    state.type ?? (searchParams.get('type') === 'demo' ? 'demo' : 'contact');
-  const referenceId = state.referenceId ?? searchParams.get('ref') ?? '';
-  const booking = state.booking;
-  const submittedName = state.submittedName ?? booking?.fullName ?? '';
+  useEffect(() => {
+    setStored(readConfirmation());
+  }, []);
+
+  const queryRef = searchParams.get('ref') ?? '';
+  const storedMatches = stored && (!queryRef || stored.referenceId === queryRef);
+
+  const submissionType = storedMatches
+    ? stored!.type
+    : searchParams.get('type') === 'demo'
+      ? 'demo'
+      : 'contact';
+  const referenceId = queryRef || stored?.referenceId || '';
+  const booking = storedMatches ? stored!.booking : undefined;
+  const submittedName = (storedMatches ? stored!.submittedName : undefined) ?? booking?.fullName ?? '';
   const isDemo = submissionType === 'demo';
 
   const handleDownloadIcs = () => {

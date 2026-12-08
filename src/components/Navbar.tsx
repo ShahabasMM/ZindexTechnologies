@@ -1,5 +1,8 @@
+'use client';
+
 import { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ZindexLogoMark } from './ZindexLogo';
@@ -12,7 +15,7 @@ const CENTER_LINKS = [
 ];
 
 export function Navbar() {
-  const { pathname } = useLocation();
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -38,7 +41,7 @@ export function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
         {/* Left Zone: Logo + Wordmark */}
         <Link
-          to="/"
+          href="/"
           className="flex items-center gap-3 whitespace-nowrap shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#80FB7F] rounded-lg"
         >
           <ZindexLogoMark size={32} />
@@ -54,7 +57,7 @@ export function Navbar() {
             return (
               <Link
                 key={link.to}
-                to={link.to}
+                href={link.to}
                 className={`relative py-1.5 font-mono text-xs tracking-wide transition-colors whitespace-nowrap shrink-0 ${
                   active ? 'text-white font-semibold' : 'text-[#F5F5F5]/65 hover:text-white'
                 }`}
@@ -78,7 +81,7 @@ export function Navbar() {
         {/* Right Zone: Contact + Book a Demo */}
         <div className="hidden md:flex items-center gap-5 shrink-0">
           <Link
-            to="/contact"
+            href="/contact"
             className={`font-mono text-xs tracking-wide transition-colors whitespace-nowrap shrink-0 ${
               pathname === '/contact'
                 ? 'text-[#80FB7F] font-semibold'
@@ -128,7 +131,7 @@ export function Navbar() {
                 return (
                   <Link
                     key={item.to}
-                    to={item.to}
+                    href={item.to}
                     className={`min-h-[44px] flex items-center justify-between px-3 rounded-lg font-mono text-sm transition-colors ${
                       active
                         ? 'bg-white/[0.07] text-[#80FB7F] font-semibold'

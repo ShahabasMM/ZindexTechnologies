@@ -1,5 +1,7 @@
+'use client';
+
 import { useEffect, useState, type FormEvent } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { Mail, MapPin, MessageSquare, Send } from 'lucide-react';
 import { SpotlightCanvas } from '../components/SpotlightCanvas';
 import { ElevatedButton } from '../components/ElevatedButton';
@@ -8,10 +10,11 @@ import {
   type ContactFormInput,
   type ValidationErrors,
 } from '../utils/enquiryValidation';
+import { saveConfirmation } from '../utils/confirmation';
 
 export function ContactPage() {
-  const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const presetSubject = searchParams.get('subject') ?? '';
 
   const [form, setForm] = useState<ContactFormInput>({
@@ -74,14 +77,13 @@ export function ContactPage() {
         subject: '',
         message: '',
       });
-      navigate(`/confirmation?type=contact&ref=${encodeURIComponent(data.referenceId)}`, {
-        state: {
-          type: 'contact',
-          referenceId: data.referenceId,
-          message: data.message,
-          submittedName,
-        },
+      saveConfirmation({
+        type: 'contact',
+        referenceId: data.referenceId,
+        message: data.message,
+        submittedName,
       });
+      router.push(`/confirmation?type=contact&ref=${encodeURIComponent(data.referenceId)}`);
     } catch {
       setServerError('Network error while connecting to Zindex Technologies. Please try again.');
     } finally {

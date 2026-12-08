@@ -1,6 +1,8 @@
+'use client';
+
 import { ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-react';
 import { motion } from 'motion/react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { SpotlightCanvas } from '../components/SpotlightCanvas';
 import { HeroZLogoReveal } from '../components/ZindexLogo';
 import { ElevatedButton } from '../components/ElevatedButton';
@@ -120,7 +122,7 @@ export function HomePage() {
               description="From foundational software architecture to intelligent automation, every system we ship is engineered for clarity, durability, and real operational impact."
             />
             <Link
-              to="/services"
+              href="/services"
               className="inline-flex items-center gap-2 font-mono text-sm text-[#80FB7F] hover:text-white transition-colors whitespace-nowrap shrink-0"
             >
               <span>Explore all services</span>
@@ -176,7 +178,7 @@ export function HomePage() {
             </p>
             <div className="pt-2">
               <Link
-                to="/services"
+                href="/services"
                 className="inline-flex items-center gap-2 font-mono text-sm text-[#FEF5F5] border-b border-[#80FB7F]/60 pb-1 hover:text-[#80FB7F] transition-colors"
               >
                 <span>Explore our services</span>

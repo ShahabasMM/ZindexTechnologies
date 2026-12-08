@@ -1,5 +1,5 @@
-import { buildContactEmail, buildDemoEmail } from './emailTemplates.ts';
-import type { ContactFormInput, DemoFormInput } from '../utils/enquiryValidation.ts';
+import { buildContactEmail, buildDemoEmail } from './emailTemplates';
+import type { ContactFormInput, DemoFormInput } from '../utils/enquiryValidation';
 
 const RESEND_ENDPOINT = 'https://api.resend.com/emails';
 const DEFAULT_TO = 'zindextechnology@gmail.com';

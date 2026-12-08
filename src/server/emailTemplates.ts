@@ -1,4 +1,4 @@
-import type { ContactFormInput, DemoFormInput } from '../utils/enquiryValidation.ts';
+import type { ContactFormInput, DemoFormInput } from '../utils/enquiryValidation';
 
 export interface EmailContent {
   subject: string;

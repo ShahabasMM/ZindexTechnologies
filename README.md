@@ -12,9 +12,8 @@ Custom software · Enterprise systems · AI automation · Zindex ERP
 
 [![React](https://img.shields.io/badge/React-19-0B0E14?style=for-the-badge&logo=react&logoColor=80FB7F)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-0B0E14?style=for-the-badge&logo=typescript&logoColor=80FB7F)](https://www.typescriptlang.org)
-[![Vite](https://img.shields.io/badge/Vite-8-0B0E14?style=for-the-badge&logo=vite&logoColor=80FB7F)](https://vite.dev)
+[![Next.js](https://img.shields.io/badge/Next.js-16-0B0E14?style=for-the-badge&logo=nextdotjs&logoColor=80FB7F)](https://nextjs.org)
 [![Tailwind](https://img.shields.io/badge/Tailwind-4-0B0E14?style=for-the-badge&logo=tailwindcss&logoColor=80FB7F)](https://tailwindcss.com)
-[![Express](https://img.shields.io/badge/Express-4-0B0E14?style=for-the-badge&logo=express&logoColor=80FB7F)](https://expressjs.com)
 [![Resend](https://img.shields.io/badge/Resend-Email-0B0E14?style=for-the-badge&logo=resend&logoColor=80FB7F)](https://resend.com)
 
 <br />
@@ -85,13 +84,14 @@ Zindex Technologies builds software that holds up in production. This site is th
 
 | Layer | Technology |
 | :--- | :--- |
-| `UI` | React 19 · React Router 7 |
+| `Framework` | Next.js 16 (App Router) |
+| `UI` | React 19 |
 | `Language` | TypeScript |
 | `Styling` | Tailwind CSS 4 · IBM Plex Mono · Poppins |
 | `Motion` | Motion (Framer Motion) · GSAP · Three.js |
-| `Server` | Express 4 · tsx |
+| `Server` | Next.js Route Handlers (Node runtime) |
 | `Email` | Resend API |
-| `Build` | Vite 8 |
+| `Build` | Next.js (Turbopack) |
 
 ---
 
@@ -106,8 +106,6 @@ cd ZindexTechnologies
 
 # 2. Install
 npm install
-# If npm complains about an esbuild peer dependency:
-npm install --legacy-peer-deps
 
 # 3. Configure environment
 cp .env.example .env.local
@@ -128,7 +126,6 @@ Open **http://localhost:3000**.
 | `resend_key` | For email | Resend API key. `RESEND_API_KEY` also works. |
 | `ENQUIRY_TO_EMAIL` | No | Recipient(s) for form notifications. Defaults to `zindextechnology@gmail.com`. Comma-separate multiples. |
 | `ENQUIRY_FROM_EMAIL` | No | Verified sender. Defaults to `onboarding@resend.dev` (testing only). |
-| `GEMINI_API_KEY` | No | Only needed if Gemini features are enabled. |
 
 > `.env.local` is git-ignored. Never commit real keys.
 
@@ -138,10 +135,9 @@ Open **http://localhost:3000**.
 
 | Command | What it does |
 | :--- | :--- |
-| `npm run dev` | Start Express + Vite dev server on `:3000` |
-| `npm run build` | Production build to `dist/` |
-| `npm run start` | Run the server against the build |
-| `npm run preview` | Preview the Vite build |
+| `npm run dev` | Start the Next.js dev server on `:3000` |
+| `npm run build` | Production build |
+| `npm run start` | Serve the production build |
 | `npm run lint` | Type-check with `tsc --noEmit` |
 
 ---
@@ -155,21 +151,22 @@ Open **http://localhost:3000**.
 ├── docs/
 │   └── screenshots/       # README previews
 ├── src/
+│   ├── app/               # App Router pages, layout, metadata
+│   │   ├── api/           # contact, demo, health route handlers
+│   │   └── globals.css    # design tokens, cursor, button physics
 │   ├── components/        # Navbar, buttons, showcase, visuals
-│   ├── pages/             # Home, Products, Services, Contact, Demo, Confirmation
-│   ├── server/            # Resend client + HTML email templates
-│   ├── utils/             # validation, calendar (.ics) helpers
-│   ├── index.css          # design tokens, cursor, button physics
-│   └── main.tsx
-├── server.ts              # Express API + Vite middleware
-└── vite.config.ts
+│   ├── views/             # Home, Products, Services, Contact, Demo, Confirmation
+│   ├── server/            # enquiry store, Resend client, email templates
+│   └── utils/             # validation, calendar (.ics), confirmation helpers
+├── next.config.ts
+└── postcss.config.mjs
 ```
 
 ---
 
 ## `FORMS & EMAIL`
 
-Both forms post to the Express server, which:
+Both forms post to Next.js route handlers, which:
 
 1. validates the payload and generates a reference ID (`ZDX-CON-…` / `ZDX-DEM-…`);
 2. appends it to `.data/enquiries.json` (local, git-ignored);
@@ -182,12 +179,14 @@ Demo requests also get downloadable `.ics` and Google Calendar links on the conf
 
 ## `DEPLOYMENT`
 
+Deploy to Vercel (recommended) by importing the repository — no extra configuration is needed. For a Node host, run:
+
 ```bash
 npm run build
 npm run start
 ```
 
-Set the environment variables from the table above on your host. For production email, verify your domain in Resend and point `ENQUIRY_FROM_EMAIL` at it — `onboarding@resend.dev` is for testing only.
+Set the environment variables from the table above on your host. For production email, verify your domain in Resend and point `ENQUIRY_FROM_EMAIL` at it — `onboarding@resend.dev` is for testing only. The `.data/` JSON store is local to the machine; use a database if you need enquiries persisted across serverless instances.
 
 ---
 
