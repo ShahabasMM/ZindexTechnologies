@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
+import Image from 'next/image';
 
 export const ZINDEX_LOGO_SRC = '/assets/aistudio/zindexlogo_57afe75e.png';
 export const ZINDEX_LOGO_TRANSPARENT_SRC = '/assets/aistudio/zindexlogo_transparent.png';
@@ -17,8 +18,10 @@ export function ZindexLogoMark({ size = 36, className = '' }: LogoMarkProps) {
       className={`relative inline-flex items-center justify-center shrink-0 select-none ${className}`}
       style={{ width: size, height: size }}
     >
-      <img
+      <Image
         src={ZINDEX_LOGO_TRANSPARENT_SRC}
+        width={576}
+        height={576}
         alt="Zindex Technologies logo"
         referrerPolicy="no-referrer"
         className="w-full h-full object-contain select-none"
@@ -146,6 +149,8 @@ export function HeroZLogoReveal({ onRevealComplete }: HeroZLogoRevealProps) {
       <img
         ref={upperRef}
         src={ZINDEX_LOGO_SRC}
+        width={1254}
+        height={1254}
         alt=""
         aria-hidden="true"
         referrerPolicy="no-referrer"
@@ -163,6 +168,8 @@ export function HeroZLogoReveal({ onRevealComplete }: HeroZLogoRevealProps) {
       <img
         ref={lowerRef}
         src={ZINDEX_LOGO_SRC}
+        width={1254}
+        height={1254}
         alt=""
         aria-hidden="true"
         referrerPolicy="no-referrer"
@@ -180,6 +187,8 @@ export function HeroZLogoReveal({ onRevealComplete }: HeroZLogoRevealProps) {
       <img
         ref={mergedRef}
         src={ZINDEX_LOGO_SRC}
+        width={1254}
+        height={1254}
         alt="Zindex Technologies"
         referrerPolicy="no-referrer"
         draggable={false}

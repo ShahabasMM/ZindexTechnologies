@@ -31,3 +31,11 @@ export async function persistEnquiry(entry: StoredEnquiry): Promise<void> {
     // Keeps the in-memory record if the filesystem is read-only (e.g. serverless).
   }
 }
+
+export async function listEnquiries() {
+  let stored: StoredEnquiry[] = [];
+  try { stored = JSON.parse(await fs.readFile(ENQUIRIES_FILE, 'utf8')); }
+  catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error; }
+  return Array.from(new Map([...stored, ...memoryFallback].map(item => [item.id, item])).values())
+    .sort((a,b) => b.submittedAt.localeCompare(a.submittedAt));
+}

@@ -43,7 +43,7 @@ export function buildDemoIcsContent(params: CalendarInviteParams): string {
     `DTEND:${dtEnd}`,
     `SUMMARY:${summary}`,
     `DESCRIPTION:${description}`,
-    'ORGANIZER;CN=Zindex Technologies:mailto:zindextechnology@gmail.com',
+    'ORGANIZER;CN=Zindex Technologies:mailto:zindextechnologies@gmail.com',
     'END:VEVENT',
     'END:VCALENDAR',
   ].join('\r\n');
@@ -63,7 +63,7 @@ export function buildGoogleCalendarUrl(params: CalendarInviteParams): string {
     text: `Zindex Technologies Demo: ${params.product}`,
     dates: `${start}/${end}`,
     details: `Reference ${params.referenceId} for ${params.organization}. ${params.additionalInfo || ''}`.trim(),
-    add: 'zindextechnology@gmail.com',
+    add: 'zindextechnologies@gmail.com',
   });
 
   return `https://calendar.google.com/calendar/render?${query.toString()}`;

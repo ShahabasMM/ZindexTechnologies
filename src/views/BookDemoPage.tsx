@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useEffect, useState, type FormEvent } from 'react';
+import { useRouter } from 'next/navigation';
 import { Calendar } from 'lucide-react';
 import { SpotlightCanvas } from '../components/SpotlightCanvas';
 import { ElevatedButton } from '../components/ElevatedButton';
@@ -15,14 +15,6 @@ import { saveConfirmation } from '../utils/confirmation';
 
 export function BookDemoPage() {
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const initialProduct = searchParams.get('product');
-  const resolvedProduct = AVAILABLE_PRODUCTS.includes(
-    initialProduct as (typeof AVAILABLE_PRODUCTS)[number]
-  )
-    ? (initialProduct as string)
-    : AVAILABLE_PRODUCTS[0];
-
   const todayIso = new Date().toISOString().split('T')[0];
 
   const [form, setForm] = useState<DemoFormInput>({
@@ -30,10 +22,17 @@ export function BookDemoPage() {
     workEmail: '',
     organization: '',
     phoneNumber: '',
-    product: resolvedProduct,
+    product: AVAILABLE_PRODUCTS[0],
     preferredDate: '',
     additionalInfo: '',
   });
+
+  useEffect(() => {
+    const product = new URLSearchParams(window.location.search).get('product');
+    if (AVAILABLE_PRODUCTS.includes(product as (typeof AVAILABLE_PRODUCTS)[number])) {
+      setForm((prev) => ({ ...prev, product: product as string }));
+    }
+  }, []);
 
   const [errors, setErrors] = useState<ValidationErrors<DemoFormInput>>({});
   const [submitting, setSubmitting] = useState(false);

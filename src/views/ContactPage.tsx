@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState, type FormEvent } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { Mail, MapPin, MessageSquare, Send } from 'lucide-react';
 import { SpotlightCanvas } from '../components/SpotlightCanvas';
 import { ElevatedButton } from '../components/ElevatedButton';
@@ -14,22 +14,20 @@ import { saveConfirmation } from '../utils/confirmation';
 
 export function ContactPage() {
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const presetSubject = searchParams.get('subject') ?? '';
-
   const [form, setForm] = useState<ContactFormInput>({
     name: '',
     email: '',
     company: '',
-    subject: presetSubject,
+    subject: '',
     message: '',
   });
 
   useEffect(() => {
+    const presetSubject = new URLSearchParams(window.location.search).get('subject') ?? '';
     if (presetSubject) {
       setForm((prev) => ({ ...prev, subject: presetSubject }));
     }
-  }, [presetSubject]);
+  }, []);
 
   const [errors, setErrors] = useState<ValidationErrors<ContactFormInput>>({});
   const [submitting, setSubmitting] = useState(false);
@@ -120,13 +118,13 @@ export function ContactPage() {
                   <h2 className="font-mono text-xs uppercase tracking-[0.18em]">Email</h2>
                 </div>
                 <a
-                  href="mailto:zindextechnology@gmail.com"
+                  href="mailto:zindextechnologies@gmail.com"
                   className="block text-lg font-medium text-white hover:text-[#80FB7F] transition-colors"
                 >
-                  zindextechnology@gmail.com
+                  zindextechnologies@gmail.com
                 </a>
                 <p className="text-sm text-[#F5F5F5]/60">
-                  Direct engineering &amp; partnerships inbox. Responses within 1 business day.
+                  Direct inbox for software and partnership enquiries.
                 </p>
               </div>
 
@@ -137,7 +135,7 @@ export function ContactPage() {
                 </div>
                 <p className="text-lg font-medium text-white">Kerala, India</p>
                 <p className="text-sm text-[#F5F5F5]/60">
-                  Serving academic institutions and enterprise clients globally.
+                  Serving businesses and educational institutions in Kerala and India.
                 </p>
               </div>
 

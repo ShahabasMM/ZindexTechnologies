@@ -81,7 +81,7 @@ export function ProductsPage() {
                 Zindex <span className="z-gradient-text">ERP</span>
               </h1>
               <p className="mt-6 text-lg sm:text-xl text-[#F5F5F5]/75 leading-relaxed max-w-2xl">
-                An intelligent college management platform designed to simplify academic administration, institutional operations, and everyday workflows.
+                Zindex ERP is college management software for admissions, student attendance, exams, library, accounts and everyday academic administration.
               </p>
             </div>
 

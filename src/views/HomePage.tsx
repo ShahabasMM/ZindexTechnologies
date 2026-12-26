@@ -60,7 +60,7 @@ export function HomePage() {
             transition={{ duration: 0.65, delay: skipIntro ? 0 : 0.98, ease: [0.16, 1, 0.3, 1] }}
             className="mt-5 text-base sm:text-lg text-[#F5F5F5]/72 max-w-2xl leading-relaxed"
           >
-            We build intelligent software, powerful digital products, and technology that moves businesses forward.
+            Zindex Technologies builds custom software, college ERP solutions, mobile applications and modern websites for businesses and educational institutions in Kerala, India.
           </motion.p>
 
           {/* Signature Elevated 3D CTAs */}

@@ -1,10 +1,9 @@
-import type { Metadata } from 'next';
 import { HomePage } from '@/views/HomePage';
+import { SEO, pageMetadata, pageSchema, JsonLd } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: { absolute: 'Zindex Technologies — Engineering What Comes Next' },
-};
+const title = 'Zindex Technologies | Software Development & ERP Solutions';
+export const metadata = pageMetadata('/', title, SEO.description);
 
 export default function Page() {
-  return <HomePage />;
+  return <><JsonLd data={pageSchema('/', title, SEO.description)} /><HomePage /></>;
 }

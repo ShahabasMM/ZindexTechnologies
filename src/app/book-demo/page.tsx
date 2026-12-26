@@ -1,17 +1,14 @@
-import type { Metadata } from 'next';
-import { Suspense } from 'react';
 import { BookDemoPage } from '@/views/BookDemoPage';
+import { pageMetadata, pageSchema, JsonLd } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Book a Demo',
-  description:
-    'Book a tailored 45-minute Zindex ERP architecture walkthrough with a Zindex solutions engineer.',
-};
+const title = 'Book a Zindex ERP Demo | Zindex Technologies';
+const description = 'Schedule a Zindex ERP demo to explore college admissions, attendance, reporting and academic administration workflows with our team.';
+export const metadata = pageMetadata('/book-demo', title, description);
 
 export default function Page() {
   return (
-    <Suspense fallback={null}>
+    <><JsonLd data={pageSchema('/book-demo', title, description)} />
       <BookDemoPage />
-    </Suspense>
+    </>
   );
 }

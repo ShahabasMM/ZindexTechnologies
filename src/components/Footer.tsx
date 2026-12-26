@@ -31,11 +31,11 @@ export function Footer() {
             </p>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-xs text-[#F5F5F5]/65">
               <a
-                href="mailto:zindextechnology@gmail.com"
+                href="mailto:zindextechnologies@gmail.com"
                 className="inline-flex items-center gap-1.5 hover:text-[#80FB7F] transition-colors"
               >
                 <Mail className="w-3 h-3 text-[#00F9AE]" />
-                <span>zindextechnology@gmail.com</span>
+                <span>zindextechnologies@gmail.com</span>
               </a>
               <span className="inline-flex items-center gap-1.5 text-[#F5F5F5]/50">
                 <MapPin className="w-3 h-3 text-[#FB884E]" />
@@ -119,34 +119,6 @@ export function Footer() {
                 </Link>
               </li>
             </ul>
-            <div className="pt-1.5 flex items-center gap-3 text-[11px] font-mono text-[#F5F5F5]/55">
-              <a
-                href="https://www.linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-[#80FB7F] transition-colors"
-              >
-                LinkedIn
-              </a>
-              <span aria-hidden="true">·</span>
-              <a
-                href="https://github.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-[#00F9AE] transition-colors"
-              >
-                GitHub
-              </a>
-              <span aria-hidden="true">·</span>
-              <a
-                href="https://x.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-[#FB884E] transition-colors"
-              >
-                X
-              </a>
-            </div>
           </div>
         </div>
 

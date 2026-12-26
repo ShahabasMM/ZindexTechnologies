@@ -33,7 +33,7 @@ export function ServicesPage() {
             Technology, Built With Purpose.
           </h1>
           <p className="mt-6 text-lg sm:text-xl text-[#F5F5F5]/70 max-w-2xl leading-relaxed">
-            From concept to deployment, select any discipline below to see how we approach it.
+            Zindex Technologies develops custom software, web applications and business automation for organizations in Kerala and beyond. Select a discipline below to explore our approach.
           </p>
         </div>
       </section>
@@ -41,6 +41,7 @@ export function ServicesPage() {
       {/* Minimal Services Accordion List */}
       <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#050505]">
         <div className="max-w-7xl mx-auto">
+          <h2 className="mb-8 font-mono text-xl sm:text-2xl font-semibold text-white">Software development services</h2>
           <ServicesAccordion initialExpandedId={validHashId} />
         </div>
       </section>

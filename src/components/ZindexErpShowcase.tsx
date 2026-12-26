@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react';
 import { VolumeX, Lock } from 'lucide-react';
 
@@ -9,7 +9,25 @@ const ZINDEX_ERP_VIDEO_SRC = '/assets/aistudio/Zindex_ERP_Product_Film_Synced_dd
 export function ZindexErpShowcase({ compact = false }: { compact?: boolean }) {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [videoReady, setVideoReady] = useState(false);
   const shouldReduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    if (!('IntersectionObserver' in window)) {
+      setVideoReady(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setVideoReady(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: '400px' });
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, []);
 
   // Interactive 3D tilt spring values for the silver Studio Display
   const rawTiltX = useMotionValue(1.5);
@@ -19,7 +37,7 @@ export function ZindexErpShowcase({ compact = false }: { compact?: boolean }) {
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
+    if (!video || !videoReady) return;
     video.defaultMuted = true;
     video.muted = true;
     video.volume = 0;
@@ -29,7 +47,7 @@ export function ZindexErpShowcase({ compact = false }: { compact?: boolean }) {
     if (playPromise && typeof playPromise.catch === 'function') {
       playPromise.catch(() => {});
     }
-  }, []);
+  }, [videoReady]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (shouldReduceMotion || !stageRef.current) return;
@@ -131,12 +149,12 @@ export function ZindexErpShowcase({ compact = false }: { compact?: boolean }) {
                   <div className="relative w-full aspect-video bg-black overflow-hidden">
                     <video
                       ref={videoRef}
-                      src={ZINDEX_ERP_VIDEO_SRC}
+                      src={videoReady ? ZINDEX_ERP_VIDEO_SRC : undefined}
                       muted
                       autoPlay
                       loop
                       playsInline
-                      preload="auto"
+                      preload="metadata"
                       aria-label="Zindex ERP product film playing continuously without sound inside 3D silver Mac display"
                       data-testid="zindex-erp-video"
                       onLoadedMetadata={(e) => {

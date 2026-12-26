@@ -1,12 +1,8 @@
-import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { SubmissionConfirmationPage } from '@/views/SubmissionConfirmationPage';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Request Received',
-  description: 'Your request has been received by Zindex Technologies.',
-  robots: { index: false, follow: false },
-};
+export const metadata = pageMetadata('/confirmation', 'Request Received | Zindex Technologies', 'Your request has been received by Zindex Technologies.', false);
 
 export default function Page() {
   return (
