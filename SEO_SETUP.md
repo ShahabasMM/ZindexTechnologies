@@ -1,7 +1,7 @@
 # SEO deployment and Search Console setup
 
-1. Confirm the domain that serves the production site. The repository previously hardcoded `https://zindextechnologies.com`, but DNS did not resolve during this audit. Verify domain ownership, DNS, the Vercel production assignment, and HTTPS before using it.
-2. Set `NEXT_PUBLIC_SITE_URL` to the verified HTTPS origin (without a path or trailing slash) in the production environment. `APP_URL` is accepted as a fallback when it is a valid HTTPS origin. Rebuild and deploy. Without a valid origin, the site deliberately emits `noindex` and an empty sitemap. Vercel preview deployments also emit `noindex`.
+1. The live production site is `https://www.zindextechnologies.bond`. Confirm that this remains the preferred hostname in Vercel.
+2. The code defaults to the live HTTPS origin above. If `NEXT_PUBLIC_SITE_URL` or `APP_URL` is set in Vercel, ensure it matches that origin; an invalid value overrides the fallback and emits `noindex`. Vercel preview deployments also emit `noindex`.
 3. Configure the verified domain as the primary hostname in Vercel and redirect alternate hostnames (including `www`) to it. Check both HTTP and HTTPS. Keep the same hostname in `NEXT_PUBLIC_SITE_URL`. Next.js uses the default no-trailing-slash route style.
 4. In Google Search Console, add a Domain property and complete DNS verification, or add a URL-prefix property and set `GOOGLE_SITE_VERIFICATION` to the HTML tag's `content` token. Deploy and use Search Console's Verify action. This repository does not contain a verified token.
 5. Open the live `/robots.txt` and `/sitemap.xml`, then submit `https://<verified-origin>/sitemap.xml` under **Sitemaps**. Inspect `/`, `/services`, `/products`, `/contact` and `/book-demo` with **URL Inspection**. Use **Test Live URL** and **Request Indexing** if eligible.

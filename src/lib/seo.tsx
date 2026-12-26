@@ -13,7 +13,7 @@ export const SEO = {
 
 // The repository contains an unverified hardcoded hostname. Only a configured
 // production URL is used for absolute canonicals, schema and sitemap entries.
-const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.APP_URL;
+const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.APP_URL || 'https://www.zindextechnologies.bond';
 function validatedUrl(value: string | undefined): URL | null {
   if (!value) return null;
   try {
